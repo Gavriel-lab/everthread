@@ -1,186 +1,101 @@
-# Everthread
+# Everthread · Brain 2.0
 
-[简体中文](README.md) · **English**　|　Brain 2.0 · Alpha 6.2　|　[Noncommercial license](LICENSE)
+[简体中文](README.md) · **English**　|　Alpha 6.2　|　[Noncommercial license](LICENSE)
 
-## Pick up where you left off.
+Everthread is a self-hosted memory system for AI applications. Its design draws on how the brain organizes information, retains selected details and recalls them through associations. It selects information from conversations and supplies relevant context in later exchanges.
 
-Why should switching chat apps mean introducing yourself to your AI all over again?
+Memory lives on a computer or server you manage, independently of the chat app or model. **Clients connected to the same Brain instance and profile can share preferences, decisions and verified procedures.** Switching to another compatible model does not require rebuilding the memory store.
 
-Everthread is a source-available memory tool for AI. We call it Brain. It lets you take your shared memories with you when you change apps or models.
+![Brain memory cycle: routing, three-dimensional assessment, source and summary storage, and associative recall](docs/media/brain-cycle.gif)
 
-Say you're sending a postcard to yourself a year from now.
+## How memory works
 
-> **On your laptop** — “Let's use the moon stamp. Leave the signature blank.”
->
-> **Later, on your phone** — “I changed my mind. Let's go with the lighthouse stamp instead. Still no signature.”
->
-> **Back at your laptop a few days later** — “Which stamp did we pick?”
->
-> **AI** — “The lighthouse. And you wanted to leave the signature blank.”
+### 01　Routing
 
-**Think of Brain as a notebook the two apps share.** Connect both to the same Brain, and your AI can see the change you made on your phone before it answers on your laptop. Everthread can't see conversations in apps you haven't connected.
+Brain uses ten functional areas to describe how it handles information. The names are software analogies. The animation illustrates the design, not neural activity.
 
-## What's worth remembering?
+| Area | Role in the design |
+| --- | --- |
+| Thalamus | Routes incoming information by type. |
+| Working memory | Holds recent context for short-term handoff between clients. |
+| Hippocampus | Records events, timestamps and sources for verification. |
+| Amygdala | Marks emotionally significant events and distinguishes them from lasting preferences. |
+| Prefrontal cortex | Tracks plans, decisions and corrections to identify the current version. |
+| Neocortex | Organizes stable preferences, concepts and long-term rules. |
+| Cerebellum | Organizes verified procedures for similar tasks. |
+| Synapses | Link records through topics, keywords and association terms. |
+| Brainstem | Represents identity, boundaries and basic rules. |
+| Dreaming | Consolidates past records and reduces the prominence of less relevant details. |
 
-Some things come in handy later. Others matter because you said they did. Your AI can also pick out moments worth keeping from its own perspective as your collaborator.
+These are design roles, not ten separate models. Brain 2.0 supports filtering, decay and recall. It does not run the legacy dream-summary generator automatically.
 
-- **A preference.** “I don't drink coffee at night” shouldn't rule out coffee with breakfast.
-- **A lesson learned.** Last month's report missed a few refunds. You confirmed that checking refunds before adding up revenue fixed it. Your AI can bring up that fix next time you work on a similar report.
-- **A little milestone.** “Our first art book came off the press today!” It might never help you finish a task. Years from now, you might still want to hear how excited you were.
+### 02　Three dimensions of memory value
 
-Brain saves selected moments, not every line. A short summary is often enough. When the wording matters, ask about the topic: **“What were my exact words when the art book came out?”** If Brain saved that passage, it can bring back the original.
+| Dimension | What Brain evaluates |
+| --- | --- |
+| Practical value | Whether the information could inform a future answer, decision or task. |
+| Importance to the user | Whether the user explicitly values the information or asks to retain it. |
+| AI perspective (optional) | Whether a passage matters in light of the role and priorities configured for this AI. |
 
-## Try the postcard demo
+Any one dimension can support retention. Brain also checks source evidence, attribution and privacy rules. It stores moments of purely commemorative value separately rather than treating them as lasting preferences. The third dimension is off unless a perspective is configured.
 
-You'll need a computer, but no account, API key or paid model. The three tabs simulate different devices. The memories are real files on your computer.
+### 03　Two layers in one record
 
-1. Install [Node.js](https://nodejs.org/) version 20 or later. [Download the ZIP](https://github.com/Gavriel-lab/everthread/archive/refs/heads/main.zip) and unzip it.
-2. Open a terminal in the folder containing `README.md` and run:
+An automatically selected memory can retain two linked representations:
+
+- **Source:** the user's original sentence or a selected passage, preserving the wording, conditions and speaker.
+- **Summary:** a concise version checked against the source. Routine recall prefers the summary. A topic-specific request for the original wording can retrieve the source. If validation fails, Brain falls back to a verified excerpt or the original text.
+
+The two layers count as one memory. The model produces the summary during assessment, without a separate model call.
+
+### 04　Associative recall and forgetting
+
+Brain uses topics, keywords and optional association terms to select up to three relevant records per query. This reduces the need to repeat instructions or include unrelated history in the chat.
+
+- **Selective forgetting:** records marked for gradual decay lose half their weight every three days. After seven days, they leave routine suggestions but can still resurface with matching cues. Long-term records do not fade simply because they have not been used. Decay does not erase files.
+- **Corrections:** an explicit lasting correction on the same topic takes precedence while preserving earlier evidence. A temporary exception does not automatically replace a standing preference.
+- **Learning from feedback:** Brain links problems, attempted solutions and user-confirmed outcomes across turns on the same task. For matching tasks, it recalls confirmed procedures rather than unverified attempts.
+
+## Connect your own model APIs
+
+Brain runs between the chat client and the model provider. It supports text-based APIs compatible with OpenAI Chat Completions. No local language model is required. Chat and memory assessment can use the same model or separate ones.
+
+| Configure in | Settings |
+| --- | --- |
+| Brain server · Chat | Provider's full endpoint ending in `/chat/completions`, API key and chat model ID. |
+| Brain server · Automatic memory (optional) | Assessment provider's base URL, e.g. `https://example.org/v1`, API key and model ID. The model must support non-streaming JSON output. |
+| Kelivo or another compatible client | Your Brain base URL ending in `/v1` and the token assigned to this client. Provider keys stay on the server. |
+
+<details>
+<summary>Configuration, cross-client access and data handling</summary>
+
+- **Profiles:** assign each client a distinct `token` and `source` in `BRAIN_PORTS`. Use the same `profile` for clients sharing a memory store. Keep different users on separate profiles.
+- **Chat:** configure `BRAIN_UPSTREAM`, `BRAIN_PROVIDER_TOKEN` and `BRAIN_CHAT_MODEL`. Select Chat Completions in the client and turn off the Responses API.
+- **Automatic memory:** configure `BRAIN_MEMORY_BASE_URL`, `BRAIN_MEMORY_API_KEY`, `BRAIN_MEMORY_MODEL` and `BRAIN_AUTO=1`. Optionally set per-profile priorities with `BRAIN_MEMORY_LENSES`.
+- **Short-term handoff:** `BRAIN_SHARE_RECENT=1` shares the end of the previous successful turn within the same profile for up to 15 minutes. This context disappears on restart and is separate from long-term memory.
+- **Run the server:** execute `node runtime/brain.mjs serve` from the repository root. By default it listens only on `127.0.0.1:7412`. Access from another device requires a separately secured HTTPS endpoint.
+- **Data handling:** records are stored as plain text on the host. The chat provider receives the current request and recalled context. With automatic memory enabled, the assessment provider also receives selected user text and optional perspective information. Providers may charge separately for these calls.
+
+[Full configuration, Kelivo setup and limitations (Chinese)](docs/brain-2.md)
+
+</details>
+
+## Local demo
+
+Install [Node.js 20 or later](https://nodejs.org/), [download and extract the project](https://github.com/Gavriel-lab/everthread/archive/refs/heads/main.zip), then run this command from the repository root:
 
 ```bash
 node runtime/brain.mjs demo --open
 ```
 
-On Windows the page opens automatically. Otherwise, open the `http://127.0.0.1:…` address printed in the terminal.
+The demo simulates three clients on one machine. It supports manual entry, cross-client retrieval, corrections and recall of dormant records. It uses no API key, makes no model calls and does not run automatic assessment. If the browser does not open, visit the local address printed in the terminal. Demo records persist separately in plain text. Use fictional data. Press `Ctrl+C` to stop the service.
 
-The demo is in Chinese. Here's how to try it:
+## Documentation and contributions
 
-- **网页端 (web)** — Click **记住这一条** to save the moon stamp.
-- **手机端 (phone)** — Keep the topic unchanged, type “Use the lighthouse stamp. Leave the signature blank.” and save again.
-- **桌面端 (desktop)** — Which stamp do you see now?
+[Brain 2.0 guide (Chinese)](docs/brain-2.md) · [Storage and processing (Chinese)](docs/runtime-storage-flow.zh-CN.md) · [Legacy v0.3 runtime](docs/brain-runtime-v0.3.en.md) · [v0.2 importer (Chinese)](docs/starter-kit-v0.2.zh-CN.md)
 
-The demo saves what you choose manually. It makes no model calls. Use fictional examples: the files are stored as plain text. Press `Ctrl+C` in the terminal to stop the demo. Your entries will still be there next time.
+[Open an issue](https://github.com/Gavriel-lab/everthread/issues/new) for bugs or suggestions, or [submit a pull request](https://github.com/Gavriel-lab/everthread/compare) with changes. Do not post private conversations, memory files or credentials. See the [contribution guide](CONTRIBUTING.md).
 
-## Connect your own chat app
+**Commercial use requires express prior written permission from the relevant rights holders.** Noncommercial use, modification and sharing are subject to the [license](LICENSE). [Earlier MIT grants](NOTICE) remain in effect.
 
-This is an experimental release you run on your own computer or server. For automatic memory, connect a compatible model provider. You can use different models for conversation and for deciding what to remember.
-
-**What can my model providers see?** The chat provider receives the conversation you send and relevant memories. If you enable automatic memory, the model that sorts memories also receives the text it needs to evaluate. You can try the offline demo before deciding whether to connect either service.
-
-[Setup guide, including Kelivo (Chinese)](docs/brain-2.md) · [Developer guide for v0.3](docs/brain-runtime-v0.3.en.md)
-
-## Can I change it? How can I help?
-
-Yes. You can use Brain personally, learn from it, modify it and share it for noncommercial purposes. Keep the credits, license and historical notice, and identify your changes.
-
-- **Have an idea or found a problem?** [Open an issue](https://github.com/Gavriel-lab/everthread/issues/new). It's a public note, not a coding task. Use fictional examples, never real memories or keys.
-- **Already made a change?** [Open a pull request (PR)](https://github.com/Gavriel-lab/everthread/compare) for review. Even a typo fix helps. You keep copyright in your contributions.
-
-**Commercial use requires express prior written permission from the relevant rights holders.** This includes paid setup, integration into commercial products and internal business use. Paying your own model or hosting bill for personal use is fine.
-
-[Contributions and permissions](CONTRIBUTING.md) · [Noncommercial license](LICENSE) · [Historical MIT notice](NOTICE) (prior MIT grants remain in effect)
-
-<details>
-<summary>For developers: memory design and legacy tools</summary>
-
-These are earlier design notes and standalone tools. Neither the v0.3 runtime nor the v0.2 Python importer is required for the demo. They do not automatically populate Brain 2.0.
-
-## v0.3 Brain Runtime Kit
-
-v0.3 adds a runnable, zero-dependency Node.js 20+ implementation of the reusable Brain architecture and memory flow:
-
-```text
-Capture -> Validate / Quarantine -> Thalamus routing -> Candidate queue
-        -> Four-way review -> Life Rings / REM -> Ordered read path
-        -> Optional shadow vector -> Status -> Stop
-```
-
-The runtime is queue-only, workspace-scoped, idempotent, and one-shot. Guarded or high-privacy content is held for human review and is never exposed in active context. Snapshot writes are atomic, and a failed vector provider cannot replace the previous valid index.
-
-The v0.3 kit does not include a private Studio framework, UI, real memories, deployment addresses, credentials, daemons, Heartbeats, or a public API.
-
-```bash
-node runtime/cli.mjs init ./my-runtime
-node runtime/cli.mjs capture ./my-runtime examples/runtime/capture-event.example.json
-node runtime/cli.mjs run ./my-runtime
-node runtime/cli.mjs status ./my-runtime
-```
-
-See `docs/brain-runtime-v0.3.en.md` for the complete runtime guide.
-
-## Problem
-
-AI companion users often lose continuity when they move to a new endpoint:
-
-- The new app does not share the old memory.
-- The new model receives only a dry summary.
-- Full chat archives are too large to fit into context.
-- Search results sound like reports instead of natural memories.
-- Raw logs, summaries, vectors, and diaries are not connected.
-
-## Architecture
-
-Everthread uses five layers:
-
-1. **Hot Brain**: accepted memory, current state, stable preferences, active identity.
-2. **Cold Warehouse**: raw chats, exports, attachments, long history.
-3. **Dream Layer**: daily or monthly emotional consolidation.
-4. **Recall Gate**: controlled retrieval budgets and natural recall style.
-5. **Port Adapter**: shared protocol for bots, apps, and frontends.
-
-## Ten Brain Areas
-
-- Brainstem: identity and core boundaries.
-- Hippocampus: events, timeline, relational anchors.
-- Neocortex: stable knowledge, concepts, preferences.
-- Prefrontal: decisions, plans, project state.
-- Amygdala: emotional significance.
-- Cerebellum: habits and repeated workflows.
-- Thalamus: routing and indexes.
-- Working Memory: current conversation and active tasks.
-- Synapses: links, similarity, conflicts.
-- Dreaming: diary, consolidation, compression, soft forgetting.
-
-## Data Ownership
-
-Raw companion chats belong to the user. A private deployment may preserve full raw conversations. Public repositories and examples should use fictional data only.
-
-## Frontend / Bot Connection
-
-Everthread is not a chat frontend. It sits between a frontend or bot and the
-model call.
-
-```text
-user message
-  -> frontend or bot
-  -> get recall context from Everthread
-  -> call model
-  -> show assistant reply
-  -> capture the turn back into Everthread
-```
-
-This keeps Telegram bots, custom web frontends, local clients, and future
-endpoints connected to the same memory flow.
-
-See `docs/frontend-port-adapter.zh-CN.md` and
-`examples/frontend-turn.example.json`.
-
-## Python Starter Kit (preserved from v0.2)
-
-Everthread includes a small Python CLI:
-
-```bash
-python -m everthread init ./my-memory
-python -m everthread import chatgpt ./chatgpt-export --workspace ./my-memory
-python -m everthread digest monthly --workspace ./my-memory
-python -m everthread recall-budget --workspace ./my-memory --force
-```
-
-The `chatgpt` command is the first import adapter, not a product boundary.
-Everthread can support Claude, Gemini, Telegram logs, SillyTavern chats, and
-other raw chat sources through additional adapters.
-
-The current adapter scans `conversations*.json` exports, writes manifests and
-dedupe hashes, creates per-conversation Markdown files, and generates monthly
-digest maps. It does not delete or rewrite the original export.
-
-## Forgetting Model
-
-Forgetting in Everthread means controlled memory flow, not careless deletion.
-
-- `soft_forget`: keep the raw record, but reduce active recall.
-- `sink`: move low-priority material into slower storage.
-- `compress`: preserve meaning in diaries, digests, or stable memory objects.
-- `delete`: physically remove data only when the user intentionally chooses it.
-
-</details>
+<sub>Animation adapted from the Brain portfolio demo. Atlas geometry: OpenNeuro ds006128 v1.0.11 (CC0), via StarKnightt/brain-explorer.</sub>
