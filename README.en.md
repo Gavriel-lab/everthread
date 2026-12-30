@@ -64,7 +64,7 @@ Brain runs between the chat client and the model provider. It supports text-base
 | --- | --- |
 | Brain server · Chat | Provider's full endpoint ending in `/chat/completions`, API key and chat model ID. |
 | Brain server · Automatic memory (optional) | Assessment provider's base URL, e.g. `https://example.org/v1`, API key and model ID. The model must support non-streaming JSON output. |
-| Any compatible frontend (e.g., a custom frontend, Kelivo, or Aru) | Your Brain base URL ending in `/v1` and the token assigned to this client. Provider keys stay on the server. |
+| Custom frontend | Your Brain base URL ending in `/v1` and the token assigned to this client. Provider keys stay on the server. |
 
 <details>
 <summary>Configuration, cross-client access and data handling</summary>
