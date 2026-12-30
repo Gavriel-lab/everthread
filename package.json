@@ -2,6 +2,7 @@
   "name": "everthread-runtime-kit",
   "version": "2.0.0-alpha.6.2",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "engines": {
     "node": ">=20"

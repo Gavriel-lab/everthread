@@ -1,22 +1,121 @@
-MIT License
+Everthread 非商业使用许可协议 1.0
+Everthread Noncommercial License 1.0
 
 Copyright (c) 2026 Everthread contributors
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+中文为准，英文译文附后。 / The Chinese text governs. English translation follows.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+1. 适用范围
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+本协议适用于随本协议发布的 Everthread（Brain）代码、文档与示例（下称“本作品”），
+另有许可声明的部分除外。许可人为各自享有相关权利的权利人。
+本协议不改变第三方材料的许可，不限制法律允许的无需授权的行为，
+也不改变先前按 MIT 许可发布的材料已经授予的权利（见 NOTICE）。
+仅凭先前版本的 MIT 许可，不能使用仅按本协议发布的新增内容。
 
+2. 非商业许可
+
+在遵守本协议的前提下，各许可人就其享有的著作权，授予你全球范围内、
+非独占、免许可费的许可，允许你仅为非商业目的使用、运行、研究、复制、
+修改、展示及分发本作品或其修改版。个人自用、学习、非商业研究和社区贡献
+均可适用。个人自用时向第三方支付模型调用费或服务器费用，本身不构成商用。
+
+3. 商用须事先获得书面授权
+
+本协议不授予商业使用权。任何以直接或间接获取商业利益、报酬或支持商业经营
+为目的的使用，均须事先取得相关权利人的明确书面授权，并遵守授权范围。例如：
+
+- 出售、出租本作品或修改版，或提供收费部署、代搭建、集成、托管或技术支持；
+- 将本作品用于商业产品、在线服务、订阅、广告变现、引流或获客；
+- 在企业或其他组织内部将本作品用于商业经营，包括内部业务工具和工作流程。
+
+免费提供某项功能、改名、二次开发、仅在服务器上运行或不公开分发，
+均不改变使用目的的商业性质。公开仓库、Fork、提交或合并 PR、提出申请、
+未收到回复，均不表示已获商业授权。
+
+4. 分享与修改
+
+分享原版或修改版的全部或部分时，须保留适用的著作权、署名和许可声明，
+随附本协议和 NOTICE，并清楚标明修改内容。对本协议涵盖的部分及其修改，
+只能按本协议分发，不得另授商业使用权或附加妨碍接收者行使本协议权利的条件。
+独立且可分离的作品不因此自动适用本协议。本协议不授予商标权或官方背书。
+
+5. 贡献
+
+除非另有书面约定，你有意提交给本项目以供纳入的代码、文档或示例，
+按本协议提供。你保留自己的著作权，并须确保有权作此授权。
+提交贡献不转让著作权，也不自动授予维护者将该贡献另行商用的权利。
+
+6. 终止与责任
+
+违反本协议时，本协议授予违约者的许可自动终止，违约者须停止依赖该许可的使用。
+已遵守本协议的其他接收者所获许可不受影响。在适用法律允许的最大范围内，
+本作品按现状提供，不提供明示或默示担保；许可人不对因使用或无法使用本作品
+而产生的损失承担责任。
+
+English translation
+
+1. Scope
+
+This license covers the Everthread (Brain) code, documentation and examples
+distributed with it (the Work), except where separately licensed. Each rights
+holder is a licensor for their own rights. This license does not change
+third-party licenses, restrict uses allowed by law without permission, or
+alter rights already granted for material previously released under MIT
+(see NOTICE). The earlier MIT grant does not cover additions released solely
+under this license.
+
+2. Noncommercial permission
+
+Subject to these terms, each licensor grants you a worldwide, nonexclusive,
+royalty-free copyright license to use, run, study, copy, modify, display and
+distribute the Work or modified versions solely for noncommercial purposes.
+These can include personal use, learning, noncommercial research and community
+contributions. Paying a third party for model access or hosting for personal
+use does not itself make that use commercial.
+
+3. Commercial use requires prior written permission
+
+No commercial rights are granted. Any use intended to obtain a direct or
+indirect commercial advantage or compensation, or to support commercial
+operations, requires express prior written permission from the relevant
+rights holders and must stay within the scope of that permission. Examples:
+
+- Selling or renting the Work or a modified version, or offering paid setup,
+  deployment, integration, hosting or support for it;
+- Using it in a commercial product or online service, for subscriptions,
+  advertising revenue, traffic generation or customer acquisition;
+- Using it internally for commercial operations, including business tools
+  and workflows, in a company or other organization.
+
+Offering a feature for free, rebranding, modifying, running only on a server
+or not distributing the Work does not make a commercial use noncommercial.
+Public access, forks, submitting or merging a pull request, a request for
+permission and silence do not constitute commercial authorization.
+
+4. Sharing and modification
+
+When sharing all or part of an original or modified version, retain applicable
+copyright, attribution and license notices, include this license and NOTICE,
+and clearly identify changes. Distribute covered portions and modifications
+to them only under these terms. Do not grant commercial rights to them or
+impose terms that obstruct recipients' exercise of these rights. Independent,
+separable works are not automatically covered. No trademark rights or
+official endorsement are granted.
+
+5. Contributions
+
+Unless otherwise agreed in writing, code, documentation and examples you
+intentionally submit for inclusion in the project are offered under this
+license. You retain your copyright and must have authority to grant these
+rights. Contributing does not transfer ownership or automatically authorize
+the maintainers to use your contribution commercially under separate terms.
+
+6. Termination and liability
+
+Your rights under this license terminate automatically upon violation.
+You must then stop uses that rely on this license. Other recipients who
+comply retain their rights. To the fullest extent permitted by applicable
+law, the Work is provided as is, without express or implied warranties, and
+the licensors are not liable for losses arising from use or inability to
+use the Work.

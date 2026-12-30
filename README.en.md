@@ -1,12 +1,12 @@
 # Everthread
 
-[简体中文](README.md) · **English**　|　Brain 2.0 · Alpha 6.2
+[简体中文](README.md) · **English**　|　Brain 2.0 · Alpha 6.2　|　[Noncommercial license](LICENSE)
 
 ## Pick up where you left off.
 
 Why should switching chat apps mean introducing yourself to your AI all over again?
 
-Everthread is an open-source memory tool for AI. We call it Brain. It lets you take your shared memories with you when you change apps or models.
+Everthread is a source-available memory tool for AI. We call it Brain. It lets you take your shared memories with you when you change apps or models.
 
 Say you're sending a postcard to yourself a year from now.
 
@@ -57,7 +57,18 @@ This is an experimental release you run on your own computer or server. For auto
 
 **What can my model providers see?** The chat provider receives the conversation you send and relevant memories. If you enable automatic memory, the model that sorts memories also receives the text it needs to evaluate. You can try the offline demo before deciding whether to connect either service.
 
-[Setup guide, including Kelivo (Chinese)](docs/brain-2.md) · [Developer guide for v0.3](docs/brain-runtime-v0.3.en.md) · [MIT license](LICENSE)
+[Setup guide, including Kelivo (Chinese)](docs/brain-2.md) · [Developer guide for v0.3](docs/brain-runtime-v0.3.en.md)
+
+## Can I change it? How can I help?
+
+Yes. You can use Brain personally, learn from it, modify it and share it for noncommercial purposes. Keep the credits, license and historical notice, and identify your changes.
+
+- **Have an idea or found a problem?** [Open an issue](https://github.com/Gavriel-lab/everthread/issues/new). It's a public note, not a coding task. Use fictional examples, never real memories or keys.
+- **Already made a change?** [Open a pull request (PR)](https://github.com/Gavriel-lab/everthread/compare) for review. Even a typo fix helps. You keep copyright in your contributions.
+
+**Commercial use requires express prior written permission from the relevant rights holders.** This includes paid setup, integration into commercial products and internal business use. Paying your own model or hosting bill for personal use is fine.
+
+[Contributions and permissions](CONTRIBUTING.md) · [Noncommercial license](LICENSE) · [Historical MIT notice](NOTICE) (prior MIT grants remain in effect)
 
 <details>
 <summary>For developers: memory design and legacy tools</summary>

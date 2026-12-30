@@ -1,12 +1,12 @@
 # Everthread
 
-**简体中文** · [English](README.en.md)　|　Brain 2.0 · Alpha 6.2
+**简体中文** · [English](README.en.md)　|　Brain 2.0 · Alpha 6.2　|　[非商用免费 · 商用须先获书面授权](LICENSE)
 
 ## 换个窗口，接着说。
 
 换个聊天软件，难道就得和熟悉的 AI 重新认识一遍？
 
-Everthread 是一个开源的 AI 记忆工具。我们把它叫作 Brain。换聊天软件或模型时，你可以把你们的记忆一起带走。
+Everthread 是一个公开源码的 AI 记忆工具。我们把它叫作 Brain。换聊天软件或模型时，你可以把你们的记忆一起带走。
 
 比如，你想给一年后的自己寄一张明信片。
 
@@ -56,7 +56,18 @@ Everthread 目前是实验版，需要你在自己的电脑或服务器上运行
 
 **模型服务商能看到什么？** 聊天模型会收到你发来的对话和相关记忆。开启自动记忆后，负责整理记忆的模型也会收到待判断的文字。你可以只试本地演示，再决定是否接入。
 
-[接入自己的聊天软件，包括 Kelivo](docs/brain-2.md) · [了解记忆存在哪里](docs/runtime-storage-flow.zh-CN.md) · [MIT 许可证](LICENSE)
+[接入自己的聊天软件，包括 Kelivo](docs/brain-2.md) · [了解记忆存在哪里](docs/runtime-storage-flow.zh-CN.md)
+
+## 可以自己改吗？怎么一起做？
+
+可以。个人自用、学习、非商业修改和分享都欢迎。分享时请保留署名、许可和历史声明，改过的地方标出来。
+
+- **有个想法，或者哪里不好用？** [提个 Issue](https://github.com/Gavriel-lab/everthread/issues/new) 就像发一张公开留言条，不用会写代码。请用虚构对话举例，别贴真实记忆或密钥。
+- **已经动手改好了？** [提交 PR](https://github.com/Gavriel-lab/everthread/compare)，让维护者看看你的改动。修一个错别字也欢迎。你保留自己贡献的著作权。
+
+**商用须事先取得相关权利人的明确书面授权。** 包括收费代搭建、集成到商业产品、企业内部经营使用。个人自用时自己付模型费、服务器费不算商用。
+
+[贡献与授权说明](CONTRIBUTING.md) · [非商业使用协议](LICENSE) · [历史 MIT 许可](NOTICE)（已按 MIT 发布的内容仍可按原许可使用）
 
 <details>
 <summary>开发者资料：记忆是如何整理的？旧版工具还能用吗？</summary>
@@ -76,7 +87,7 @@ v0.3 新增 Node.js 20+、零第三方运行依赖的 Brain Runtime Kit。它不
 - 所有阶段都能重复运行，同一 ID 不会反复生成记忆。
 - JSON 快照使用原子替换；向量供应商失败时保留上一份有效索引。
 - `run` 是 one-shot（单次运行），不会安装 daemon、Heartbeat、定时任务或公开 API。
-- 开源包不包含私有 Studio 框架、真实记忆、账号、部署路径或密钥。
+- 公开发布的文件不包含私有 Studio 框架、真实记忆、账号、部署路径或密钥。
 
 快速体验：
 
@@ -261,6 +272,6 @@ Everthread 里的“遗忘”不是粗暴删除，而是让记忆从高频主动
 ## 注意
 
 Everthread 不要求用户匿名化自己的伴侣记忆。
-Everthread 要求开源示例和公开仓库不要包含真实私密内容。
+Everthread 要求公开示例和公开仓库不要包含真实私密内容。
 
 </details>
