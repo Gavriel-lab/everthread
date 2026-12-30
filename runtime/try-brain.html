@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everthread · 换个窗口，接着说</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#eaf2ff;background:#060e20;min-height:100vh;
+background-image:radial-gradient(ellipse at 23% 42%,#15386699,transparent 55%),radial-gradient(ellipse at 93% 98%,#5d3b4538,transparent 49%);font:15px/1.6 system-ui,"Microsoft Yahei",sans-serif}
+main{width:min(1120px,90%);margin:auto}header,footer,.line,nav{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header,footer{padding:24px 0;color:#bfd1e9;font-size:12px;letter-spacing:.09em}
+header{border-bottom:1px solid #a4c8fb26}header b{color:white;font-size:16px;letter-spacing:.18em}
+.light{display:inline-block;width:6px;height:6px;border-radius:50%;background:#88ebcd;box-shadow:0 0 10px #88ebcd;vertical-align:middle;margin-right:8px}
+section{display:grid;grid-template-columns:43% 1fr;gap:7%;align-items:center;min-height:calc(100svh - 160px);padding:40px 0}
+aside{position:relative}#sky{width:100%;display:block;overflow:visible}
+#star{transform-origin:200px 120px;animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(.92);opacity:.72}}@media(prefers-reduced-motion:reduce){#star{animation:none}}
+small,label,.note,footer{color:#a5b8d2;font-size:13px}
+small{font:12px monospace;letter-spacing:.16em;color:#e6c498}
+h1{font:normal clamp(32px,3.24vw,48px)/1.45 "Songti SC",SimSun,serif;margin:12px 0}
+p{margin:6px 0 18px;color:#b7c8df}footer{border-top:1px solid #a4c8fb26;letter-spacing:0}
+article{min-width:0;background:linear-gradient(132deg,#162944be,#0c1428a6);padding:clamp(20px,3vw,38px);border:1px solid #9ec5f337;border-radius:24px;box-shadow:0 25px 90px #0207123d}
+nav{padding:4px;background:#060f22aa;border-radius:100px;margin-bottom:23px;gap:2px}
+button,input,textarea{color:inherit;font:inherit;outline-offset:3px}button{background:none;border:none;cursor:pointer}
+nav button{flex:1;color:#a8bad3;border-radius:70px;padding:8px 0}
+nav [aria-pressed=true]{background:#2c4768;color:#fff;box-shadow:inset 0 0 0 1px #8eaed32b}
+label{display:block}input:not([type=checkbox]),textarea{border:1px solid #95bae83d;border-radius:10px;background:#071328a6;padding:10px 12px;display:block;width:100%;margin:6px 0 13px;font-size:15px;resize:vertical}
+input[type=checkbox]{accent-color:#ffcf90;vertical-align:-2px}textarea{min-height:76px}
+.submit{border-radius:25px;padding:9px 19px;background:#ffdbac;color:#261c17;font-weight:550;white-space:nowrap}
+button:hover{filter:brightness(1.15)}button:disabled{opacity:.6}
+#find{position:relative}#find button{position:absolute;right:6px;bottom:4px;font-size:14px;color:#ffdbac;padding:7px 9px}
+#find input{padding-right:70px}#status{color:#ffdcad;margin:16px 0;font-size:13px;min-height:1.6em}
+#list{overflow-wrap:anywhere;max-height:230px;overflow:auto}#list div{padding:11px 0;border-top:1px solid #a4c8fb26}
+#list b{color:#aec6e3;font-size:12px;display:block;font-weight:450;margin-bottom:4px}
+@media(max-width:780px){header,footer{padding:16px 0;font-size:11px}section{display:block;padding:22px 0}header b{font-size:13px}
+#sky{position:absolute;right:0;top:-12px;width:30%;opacity:.64;z-index:-1}h1{font-size:29px}article{margin-top:18px;padding:18px}p{font-size:14px}
+footer{display:block}input:not([type=checkbox]),textarea{font-size:16px}}
+</style>
+<main>
+<header><b>EVERTHREAD</b><span><i class="light"></i>本机试用 · 虚构数据</span></header>
+<section>
+<aside>
+<svg id="sky" viewBox="0 0 400 240" aria-hidden="true"><defs>
+<radialGradient id="halo"><stop stop-color="#87c5ff" stop-opacity=".26"/><stop offset="1" stop-color="#77aaff" stop-opacity="0"/></radialGradient>
+<filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+</defs><circle cx="200" cy="120" r="123" fill="url(#halo)"/><g id="star"></g></svg>
+<small>BRAIN 2.0　/　01　CONTINUITY</small>
+<h1>换个窗口，接着说。</h1>
+<p>在网页端记下一件事，再点「手机端」。<br>试着改掉那条决定，看看桌面端记住了哪一版。</p>
+<div class="note" id="counts">正在读取本地记忆…</div>
+</aside>
+<article>
+<nav aria-label="选择模拟入口"><button>网页端</button><button>手机端</button><button>桌面端</button></nav>
+<form id="write">
+<label>记忆主题 · 同名主题更新旧决定<input id="topic" value="明信片邮票" required maxlength="48"></label>
+<label>想记住什么？<textarea id="content" required maxlength="480" rows="2">给一年后的自己寄明信片，选月亮邮票，落款留白。</textarea></label>
+<div class="line"><label><input type="checkbox" id="quiet"> 先沉入深层记忆</label><button class="submit">记住这一条　→</button></div>
+</form>
+<div id="status" role="status"></div>
+<form id="find"><label>回想一下<input id="query" placeholder="试试「明信片」；留空看最近" maxlength="100"></label><button>想起它</button></form>
+<div id="list" aria-live="polite"></div>
+</article>
+</section>
+<footer><span>三个模拟入口，共用同一个本地记忆库。本机明文保存，请只用虚构内容。</span><span>同名更新只替换当前版本，历史仍保留。</span></footer>
+</main>
+<script type="module">
+const ports=/*PORTS*/[], pick=id=>document.getElementById(id), tabs=[...document.querySelectorAll('nav button')];
+const names=Object.fromEntries(ports.map((p,i)=>[p.source,tabs[i].textContent]));
+for(let i=0;i<54;i++){
+ const ring=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+ const theta=i*Math.PI/27;
+ for (const [attr,value] of Object.entries({cx:200+31*Math.cos(theta),cy:120+14*Math.sin(theta*2),rx:119-i*.7,ry:42+14*Math.sin(theta),transform:'rotate('+(32*Math.cos(theta+.6))+' 200 120)',stroke:i%9?'#80c6ff':'#ffd99d','stroke-opacity':i%9?.25:.83,'stroke-width':.74,fill:'none'}))ring.setAttribute(attr,value);
+ pick('star').append(ring);
+}
+let index=0,busy=false;
+async function api(method,data){
+ const r=await fetch('/v1/'+method,{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+ports[index].token},body:JSON.stringify(data)});
+ if(!r.ok)throw Error('request failed');return r.json()
+}
+async function show(note){
+ const result=await api('recall',{query:pick('query').value.trim()});
+ const last=result.last;
+ pick('counts').textContent='日常 '+result.active+' 条　·　深层 '+result.sleeping+' 条'+(last?'　·　最近写入：'+names[last.source]:'');
+ pick('status').textContent=note;
+ const list=pick('list');list.replaceChildren();
+ for(const x of result.items){
+  const row=document.createElement('div'),title=document.createElement('b');
+  title.textContent=names[x.source]+'　/　'+x.topic+'　·　'+({matched:'线索匹配',recent:'最近记住',reawakened:'从深层唤起'})[x.reason];
+  row.append(title,document.createTextNode(x.content));list.append(row)
+ }
+ if(!result.items.length)list.textContent=result.sleeping?'这次没有匹配。输入刚才的主题，再试一次。':'还没有记忆，先写下第一条吧。';
+}
+async function act(task){
+ if(busy)return;busy=true;
+ try{await task()}catch{pick('status').textContent='操作失败，请检查本地服务和主题格式。'}finally{busy=false}
+}
+function select(i){
+ index=i;tabs.forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
+ pick('query').value='';
+ return show('当前：'+names[ports[i].source]+'　·　只显示通过审查的记忆')
+}
+tabs.forEach((b,n)=>b.onclick=()=>act(()=>{pick('content').value='';pick('quiet').checked=false;return select(n)}));
+pick('find').onsubmit=e=>{e.preventDefault();act(()=>show('按线索回想，未命中时显示最近记忆。'))};
+pick('write').onsubmit=e=>{e.preventDefault();act(async()=>{
+ const quiet=pick('quiet').checked;
+ await api('remember',{topic:pick('topic').value,content:pick('content').value,quiet,privacy:'low'});
+ pick('content').value='';pick('query').value='';pick('quiet').checked=false;
+ await show(quiet?'已经下沉。换个窗口，用主题名把它唤醒。':'记住了。换一个入口，看看它还在不在。')
+})};
+act(()=>select(0));
+</script>
+</html>

@@ -26,6 +26,8 @@ async function publicRuntimeFiles() {
     files.push(...await filesUnder(path.join(ROOT, directory)));
   }
   files.push(
+    path.join(ROOT, 'docs', 'brain-2.md'),
+    path.join(ROOT, 'tests', 'runtime', 'brain.test.mjs'),
     path.join(ROOT, 'README.md'),
     path.join(ROOT, 'README.zh-CN.md'),
     path.join(ROOT, 'README.en.md'),
@@ -37,7 +39,7 @@ async function publicRuntimeFiles() {
 }
 
 
-test('release includes the complete v0.3 documentation set', async () => {
+test('release includes Brain 2.0 and v0.3 documentation', async () => {
   const files = await publicRuntimeFiles();
   const contents = await Promise.all(files.map(file => readFile(file, 'utf8')));
   assert.ok(contents.every(text => text.length > 0));

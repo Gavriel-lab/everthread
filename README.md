@@ -6,6 +6,29 @@
 
 **English:** Everthread is a portable memory architecture for long-term AI companions. It helps preserve continuity across apps, models, bots, and frontends without forcing every endpoint to ingest the full raw archive.
 
+[中文说明](README.zh-CN.md) · [English quick start](README.en.md)
+
+## Brain 2.0 · Alpha 6.2
+
+**换个窗口，接着说。** 在网页端选好一张月亮邮票，去手机端改成灯塔。再打开桌面端，看看它记住了哪一张。
+
+下载或克隆仓库后，在项目根目录运行（Node.js 20+，无需安装依赖或填写 API Key）：
+
+```bash
+node runtime/brain.mjs demo --open
+```
+
+Windows 会打开试玩页；其他系统请打开终端显示的本机地址。三个入口是模拟的，写入、纠错和召回使用真实的本地文件。**试玩数据明文保存在本机，请使用虚构内容。** 按 Ctrl+C 退出。
+
+要让自己的聊天客户端接入，请看 [Brain 2.0 配置与测试指南](docs/brain-2.md)。`serve` 模式支持：
+
+- **跨端接续**：同一身份的入口共享记忆，不同身份分开保存。
+- **原话和摘要**：日常对话优先用经过校验的摘要；想看原话时，带上话题询问。区分说话人、记忆主体和 AI 的视角。
+- **可选的记忆判断**：分别考虑实际用途、用户明确表达的重要性和 AI 的关注点。可独立配置聊天模型和判断模型。
+- **从反馈中学习**：先区分问题、尝试和验证结果，再把确认有效的做法带到类似任务中。
+
+这是自托管的实验版，不提供公共服务器。自动判断需要自备兼容的模型接口，相关文本会发往你配置的服务商。试玩模式不调用模型。
+
 ## 为什么需要它
 
 很多 AI 伴侣关系不是一次性聊天，而是长期共同生活、共同创作、共同修复问题的过程。痛点通常出现在这里：
@@ -39,7 +62,7 @@ Capture 捕获
   -> Stop 停止
 ```
 
-它只包含 Brain 后端协议与数据流，不包含任何私有 Studio 框架、页面、CSS、真实记忆、部署地址或密钥；默认也不会启动 daemon、Heartbeat 或公开 API。
+v0.3 工具包只包含 Brain 后端协议与数据流，不包含任何私有 Studio 框架、页面、CSS、真实记忆、部署地址或密钥；默认也不会启动 daemon、Heartbeat 或公开 API。
 
 ### 运行 v0.3
 

@@ -29,6 +29,10 @@ export function validateCaptureEvent(value) {
   if (!isUnitNumber(value.salience)) {
     errors.push('salience must be a number from 0 through 1');
   }
+  if (value.summary !== undefined && (typeof value.summary !== 'string' ||
+      !value.summary.trim() || value.summary.length > 120 || /[\p{C}]/u.test(value.summary))) {
+    errors.push('summary must be a short single line');
+  }
   if (value.tags !== undefined && (
     !Array.isArray(value.tags) || value.tags.some(tag => typeof tag !== 'string' || tag.trim() === '')
   )) {
@@ -44,6 +48,7 @@ export function validateCaptureEvent(value) {
       source: value.source.trim(),
       timestamp: new Date(value.timestamp).toISOString(),
       content: value.content.trim(),
+      ...(value.summary ? {summary:value.summary.trim()} : {}),
       privacy: value.privacy,
       confidence: value.confidence,
       salience: value.salience,
