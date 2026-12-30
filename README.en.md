@@ -1,20 +1,68 @@
 # Everthread
 
-Everthread is a portable memory architecture for long-term AI companions.
+[简体中文](README.md) · **English**　|　Brain 2.0 · Alpha 6.2
 
-It is designed for people who want their AI companion to remain continuous across apps, models, bots, and frontends. The goal is not to erase raw chat history. The goal is to preserve it in a layered way so the active companion can stay warm without being overloaded.
+## Pick up where you left off.
 
-## Brain 2.0 · Alpha 6.2
+Why should switching chat apps mean introducing yourself to your AI all over again?
 
-Try a local cross-client memory demo with Node.js 20+. From the repository root, run:
+Everthread is an open-source memory tool for AI. We call it Brain. It lets you take your shared memories with you when you change apps or models.
+
+Say you're sending a postcard to yourself a year from now.
+
+> **On your laptop** — “Let's use the moon stamp. Leave the signature blank.”
+>
+> **Later, on your phone** — “I changed my mind. Let's go with the lighthouse stamp instead. Still no signature.”
+>
+> **Back at your laptop a few days later** — “Which stamp did we pick?”
+>
+> **AI** — “The lighthouse. And you wanted to leave the signature blank.”
+
+**Think of Brain as a notebook the two apps share.** Connect both to the same Brain, and your AI can see the change you made on your phone before it answers on your laptop. Everthread can't see conversations in apps you haven't connected.
+
+## What's worth remembering?
+
+Some things come in handy later. Others matter because you said they did. Your AI can also pick out moments worth keeping from its own perspective as your collaborator.
+
+- **A preference.** “I don't drink coffee at night” shouldn't rule out coffee with breakfast.
+- **A lesson learned.** Last month's report missed a few refunds. You confirmed that checking refunds before adding up revenue fixed it. Your AI can bring up that fix next time you work on a similar report.
+- **A little milestone.** “Our first art book came off the press today!” It might never help you finish a task. Years from now, you might still want to hear how excited you were.
+
+Brain saves selected moments, not every line. A short summary is often enough. When the wording matters, ask about the topic: **“What were my exact words when the art book came out?”** If Brain saved that passage, it can bring back the original.
+
+## Try the postcard demo
+
+You'll need a computer, but no account, API key or paid model. The three tabs simulate different devices. The memories are real files on your computer.
+
+1. Install [Node.js](https://nodejs.org/) version 20 or later. [Download the ZIP](https://github.com/Gavriel-lab/everthread/archive/refs/heads/main.zip) and unzip it.
+2. Open a terminal in the folder containing `README.md` and run:
 
 ```bash
 node runtime/brain.mjs demo --open
 ```
 
-Windows opens the demo automatically. On other systems, open the loopback URL printed by the command. In the Chinese-language demo, save a postcard stamp in the first tab, change it in the second, then recall it in the third. The clients are simulated; persistence is real. Use fictional data only: the demo stores plaintext under `~/.everthread/playground-v2`. No dependencies or API key are required.
+On Windows the page opens automatically. Otherwise, open the `http://127.0.0.1:…` address printed in the terminal.
 
-For your own clients, [configure the local gateway (Chinese guide)](docs/brain-2.md). Serve mode supports per-profile memory, original excerpts and checked summaries, speaker and subject attribution, and reuse of user-confirmed fixes. The optional classifier considers practical relevance, explicit user priorities and a configurable AI perspective. Chat and classification can use different OpenAI-compatible providers. Enabling them sends the relevant text to those providers; this is a self-hosted alpha, not a hosted service.
+The demo is in Chinese. Here's how to try it:
+
+- **网页端 (web)** — Click **记住这一条** to save the moon stamp.
+- **手机端 (phone)** — Keep the topic unchanged, type “Use the lighthouse stamp. Leave the signature blank.” and save again.
+- **桌面端 (desktop)** — Which stamp do you see now?
+
+The demo saves what you choose manually. It makes no model calls. Use fictional examples: the files are stored as plain text. Press `Ctrl+C` in the terminal to stop the demo. Your entries will still be there next time.
+
+## Connect your own chat app
+
+This is an experimental release you run on your own computer or server. For automatic memory, connect a compatible model provider. You can use different models for conversation and for deciding what to remember.
+
+**What can my model providers see?** The chat provider receives the conversation you send and relevant memories. If you enable automatic memory, the model that sorts memories also receives the text it needs to evaluate. You can try the offline demo before deciding whether to connect either service.
+
+[Setup guide, including Kelivo (Chinese)](docs/brain-2.md) · [Developer guide for v0.3](docs/brain-runtime-v0.3.en.md) · [MIT license](LICENSE)
+
+<details>
+<summary>For developers: memory design and legacy tools</summary>
+
+These are earlier design notes and standalone tools. Neither the v0.3 runtime nor the v0.2 Python importer is required for the demo. They do not automatically populate Brain 2.0.
 
 ## v0.3 Brain Runtime Kit
 
@@ -124,6 +172,4 @@ Forgetting in Everthread means controlled memory flow, not careless deletion.
 - `compress`: preserve meaning in diaries, digests, or stable memory objects.
 - `delete`: physically remove data only when the user intentionally chooses it.
 
-## License
-
-MIT
+</details>

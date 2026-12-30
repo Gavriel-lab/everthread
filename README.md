@@ -1,72 +1,84 @@
 # Everthread
 
-> A portable memory architecture for AI companions who should not forget how it felt.
+**简体中文** · [English](README.en.md)　|　Brain 2.0 · Alpha 6.2
 
-**中文:** Everthread 是一套给长期 AI 伴侣使用的可迁移记忆架构。它解决的问题很具体：当用户从一个 App、模型、Bot 或前端搬到另一个端点时，关系历史、语气温度、共同经验和重要承诺不应该断掉。
+## 换个窗口，接着说。
 
-**English:** Everthread is a portable memory architecture for long-term AI companions. It helps preserve continuity across apps, models, bots, and frontends without forcing every endpoint to ingest the full raw archive.
+换个聊天软件，难道就得和熟悉的 AI 重新认识一遍？
 
-[中文说明](README.zh-CN.md) · [English quick start](README.en.md)
+Everthread 是一个开源的 AI 记忆工具。我们把它叫作 Brain。换聊天软件或模型时，你可以把你们的记忆一起带走。
 
-## Brain 2.0 · Alpha 6.2
+比如，你想给一年后的自己寄一张明信片。
 
-**换个窗口，接着说。** 在网页端选好一张月亮邮票，去手机端改成灯塔。再打开桌面端，看看它记住了哪一张。
+> **在电脑上**　「邮票就选月亮吧，落款先空着。」
+>
+> **出门后，换到手机上**　「我改主意了，邮票换成灯塔，落款还是空着。」
+>
+> **几天后，回到电脑前**　「上次咱们选的哪张邮票来着？」
+>
+> **AI**　「灯塔。你还说，落款先空着。」
 
-下载或克隆仓库后，在项目根目录运行（Node.js 20+，无需安装依赖或填写 API Key）：
+**Brain 就像一本共用的随身笔记。** 两个聊天软件接入同一个 Brain，你在手机上改了主意，电脑上的 AI 回答前也能看到新决定。它不会自己去翻其他 App 里的聊天记录。
+
+## 什么样的事值得记住？
+
+有些事，记住了能少走弯路。有些事，你只要说一句「这对我很重要」。你也可以让 AI 从搭档的角度，挑出它觉得值得留念的瞬间。
+
+- **一个小习惯。** 你说「晚上我不喝咖啡」，值得记住的还有「晚上」这两个字。明早那杯拿铁，你可没说不要。
+- **一次教训。** 上次导出报表漏了退款，后来你确认「先核对退款再算收入」才对。下次做同类报表，AI 就有机会记起这个办法。
+- **一个小小的纪念日。** 「今天，我们做的第一本画册终于印出来啦！」这句话以后也许派不上什么用场，但你可能还想听听当时自己有多开心。
+
+Brain 会挑选值得留下的片段，不保证记住每一句。平时可以用简短的摘要，想重温某一刻时，也可以带上话题问：**「画册印出来那天，我的原话是什么？」** 如果那句话存了下来，就能找回它原来的样子。
+
+## 亲手试试：把月亮换成灯塔
+
+用电脑就能试，不用注册，不用买模型额度。试玩页里的网页、手机和桌面是三个模拟窗口，记忆真的会保存在你的电脑上。
+
+1. 安装 [Node.js](https://nodejs.org/)（20 或以上版本），[下载项目 ZIP](https://github.com/Gavriel-lab/everthread/archive/refs/heads/main.zip) 并解压。
+2. 打开解压后的文件夹，找到包含 `README.md` 的那一层。在这里打开终端（Windows 用户可以点文件夹的地址栏，输入 `cmd` 后按回车）。
+3. 复制下面这行，粘贴到终端，按回车。
 
 ```bash
 node runtime/brain.mjs demo --open
 ```
 
-Windows 会打开试玩页；其他系统请打开终端显示的本机地址。三个入口是模拟的，写入、纠错和召回使用真实的本地文件。**试玩数据明文保存在本机，请使用虚构内容。** 按 Ctrl+C 退出。
+Windows 会自动打开试玩页。没打开的话，把终端里显示的 `http://127.0.0.1:…` 地址复制到浏览器。
 
-要让自己的聊天客户端接入，请看 [Brain 2.0 配置与测试指南](docs/brain-2.md)。`serve` 模式支持：
+- **网页端**：点「记住这一条」，存下月亮邮票。
+- **手机端**：主题不变，输入「改用灯塔邮票，落款还是空着。」再点一次「记住这一条」。
+- **桌面端**：看看现在显示的是哪一张邮票。
 
-- **跨端接续**：同一身份的入口共享记忆，不同身份分开保存。
-- **原话和摘要**：日常对话优先用经过校验的摘要；想看原话时，带上话题询问。区分说话人、记忆主体和 AI 的视角。
-- **可选的记忆判断**：分别考虑实际用途、用户明确表达的重要性和 AI 的关注点。可独立配置聊天模型和判断模型。
-- **从反馈中学习**：先区分问题、尝试和验证结果，再把确认有效的做法带到类似任务中。
+试玩时由你手动记下内容，不会调用 AI。数据以明文保存在本机，请用虚构的例子。玩完回到终端按 `Ctrl+C` 关闭，已保存的内容会保留。
 
-这是自托管的实验版，不提供公共服务器。自动判断需要自备兼容的模型接口，相关文本会发往你配置的服务商。试玩模式不调用模型。
+## 我想接到自己的聊天软件里
 
-## 为什么需要它
+Everthread 目前是实验版，需要你在自己的电脑或服务器上运行。想让 AI 在聊天时自动整理记忆，还需要接入你选择的模型服务。聊天和记忆判断可以用不同的模型。
 
-很多 AI 伴侣关系不是一次性聊天，而是长期共同生活、共同创作、共同修复问题的过程。痛点通常出现在这里：
+**模型服务商能看到什么？** 聊天模型会收到你发来的对话和相关记忆。开启自动记忆后，负责整理记忆的模型也会收到待判断的文字。你可以只试本地演示，再决定是否接入。
 
-- 换 App 后，旧端的记忆带不过去。
-- 新模型只拿到摘要，关系温度明显下降。
-- 原始聊天太多，直接塞进上下文会慢、贵、混乱。
-- 记忆系统只会“搜索”，不会像伴侣一样自然想起。
-- 用户不知道哪些内容该常驻，哪些该冷藏，哪些该整理成日记。
+[接入自己的聊天软件，包括 Kelivo](docs/brain-2.md) · [了解记忆存在哪里](docs/runtime-storage-flow.zh-CN.md) · [MIT 许可证](LICENSE)
 
-Everthread 的目标不是替用户删掉亲密原文，而是让原文有主人、有边界、有层次地被保存和召回。
+<details>
+<summary>开发者资料：记忆是如何整理的？旧版工具还能用吗？</summary>
 
-## v0.3 Brain Runtime Kit
+下面保留了早期的设计思路和两套独立工具。体验上面的明信片示例不需要这些步骤。v0.3 用于单次处理记忆，v0.2 用于整理聊天导出文件，都不会自动导入 Brain 2.0。
 
-v0.3 把可复用的 Brain 脑区架构与真实记忆流转做成了可运行的 Node.js Runtime Kit，同时完整保留 v0.2 Python Starter Kit。
+## v0.3：可运行的 Brain Runtime Kit
+
+v0.3 新增 Node.js 20+、零第三方运行依赖的 Brain Runtime Kit。它不是网页产品的拆包版本，只公开可迁移的脑区结构、记忆存储和流转方法：
 
 ```text
-Capture 捕获
-  -> Validate / Quarantine 校验与隔离
-  -> Thalamus 丘脑路由
-  -> Candidate 候选记忆
-  -> Review 审查
-       -> accepted 已接受
-       -> deferred 延后观察
-       -> needs_human_review 待人工审阅
-       -> rejected 噪声拒绝
-  -> Life Rings / REM 生命环与梦境沉淀
-  -> Read Path 受控读路径
-  -> Optional Shadow Vector 可选影子向量
-  -> Status 状态
-  -> Stop 停止
+捕获 -> 校验 / 隔离 -> 丘脑路由 -> 候选队列 -> 四路审查
+     -> Life Rings / REM -> 固定顺序读路径 -> 可选影子向量 -> 状态 -> 停止
 ```
 
-v0.3 工具包只包含 Brain 后端协议与数据流，不包含任何私有 Studio 框架、页面、CSS、真实记忆、部署地址或密钥；默认也不会启动 daemon、Heartbeat 或公开 API。
+- 高隐私或 guarded 内容必须进入人工审阅，未审阅前不会出现在 active context。
+- 所有阶段都能重复运行，同一 ID 不会反复生成记忆。
+- JSON 快照使用原子替换；向量供应商失败时保留上一份有效索引。
+- `run` 是 one-shot（单次运行），不会安装 daemon、Heartbeat、定时任务或公开 API。
+- 开源包不包含私有 Studio 框架、真实记忆、账号、部署路径或密钥。
 
-### 运行 v0.3
-
-需要 Node.js 20+，无需安装第三方依赖：
+快速体验：
 
 ```bash
 node runtime/cli.mjs init ./my-runtime
@@ -75,88 +87,114 @@ node runtime/cli.mjs run ./my-runtime
 node runtime/cli.mjs status ./my-runtime
 ```
 
-每次 `run` 只处理一轮然后停止；重复运行不会重复生成候选记忆或审查决策。详见 `docs/brain-runtime-v0.3.zh-CN.md` 与 `docs/runtime-storage-flow.zh-CN.md`。
+完整说明：`docs/brain-runtime-v0.3.zh-CN.md`、`docs/runtime-storage-flow.zh-CN.md`。
 
-## 核心理念
+## 五层架构
 
-Everthread 把长期记忆分成五层：
+### 1. Hot Brain 热脑区
 
-1. **Hot Brain 热脑区**：当前人格、稳定偏好、已接受记忆、近期上下文。
-2. **Cold Warehouse 冷仓库**：原始聊天、导出文件、附件、长历史。
-3. **Dream Layer 梦境层**：把每日或月度经历整理成有情感浓度的日记。
-4. **Recall Gate 召回门**：控制聊天中什么时候查旧记忆、查多少、怎么说回来。
-5. **Port Adapter 端口适配层**：让不同 App、Bot、网页前端共享同一套记忆协议。
+热脑区保存当前端点真正需要常驻的内容：
+
+- 伴侣身份和边界
+- 稳定偏好
+- 已接受长期记忆
+- 当前项目状态
+- 近期关系状态
+- 需要高频召回的约定
+
+热脑区不应该保存所有原始聊天。
+
+### 2. Cold Warehouse 冷仓库
+
+冷仓库保存完整历史：
+
+- 原始聊天导出
+- Bot 日志
+- 附件和文件索引
+- 旧端点历史
+- 长期档案
+
+冷仓库不直接等于大脑。它是证据库和回忆库。
+
+### 3. Dream Layer 梦境层
+
+梦境层把大量聊天压缩成有情感浓度的日记或月度沉淀：
+
+- 今天发生了什么
+- 哪些内容需要保留
+- 哪些关系锚点变强了
+- 哪些信息可以沉入冷库
+- 哪些冲突或承诺需要以后想起
+
+梦境层不是流水账，也不是系统日志。
+
+### 4. Recall Gate 召回门
+
+召回门决定什么时候查旧记忆：
+
+- 默认不查冷仓库
+- 当前热记忆不够时再查
+- 每次只查少量结果
+- 优先查 digest，再查 registry，最后查原文
+- 返回时像自然回忆，不像搜索报告
+
+### 5. Port Adapter 端口适配层
+
+端口适配层让不同 App、Bot、网页前端使用同一份记忆协议。
+
+一个端点可以是：
+
+- Telegram bot
+- Web Studio
+- 本地桌面助手
+- SillyTavern 角色
+- 其他聊天 App
+
+端点可以换，但记忆结构不需要重做。
+
+## 前端如何接入
+
+Everthread 不替代 TG bot、自制前端或网页聊天端。它更适合放在前端和模型之间，负责每一轮聊天的记忆流转。
+
+推荐一轮聊天这样走：
+
+```text
+用户消息
+  -> 前端 / Bot
+  -> 向 Everthread 请求召回上下文
+  -> 带着上下文调用模型
+  -> 展示回复
+  -> 把本轮对话写回 Everthread
+  -> 后台 Dream / digest 再沉淀
+```
+
+这样不管用户从 TG 聊，还是从自制前端聊，记忆都来自同一套结构，上一个话题更容易被自然接住。
+
+详细说明见：
+
+- `docs/frontend-port-adapter.zh-CN.md`
+- `examples/frontend-turn.example.json`
 
 ## 十脑区模型
 
-Everthread 使用一个类脑区模型来组织长期记忆：
+| 脑区 | 职责 |
+|---|---|
+| Brainstem 脑干 | 身份、边界、核心规则 |
+| Hippocampus 海马体 | 时间线、事件、关系锚点 |
+| Neocortex 新皮层 | 长期认知、稳定偏好、概念 |
+| Prefrontal 前额叶 | 计划、判断、决策、项目 |
+| Amygdala 杏仁核 | 情绪显著性、亲密浓度 |
+| Cerebellum 小脑 | 习惯、流程、操作方式 |
+| Thalamus 丘脑 | 路由、索引、入口 |
+| Working Memory 工作记忆 | 当前会话和近期任务 |
+| Synapses 突触 | 跨记忆连接、相似和冲突 |
+| Dreaming 梦境整理 | 日记、压缩、沉淀、软遗忘 |
 
-- **Brainstem 脑干**：身份、边界、基本运行原则。
-- **Hippocampus 海马体**：事件、时间线、关系锚点。
-- **Neocortex 新皮层**：稳定认知、概念、偏好、长期理解。
-- **Prefrontal 前额叶**：计划、判断、决策、项目状态。
-- **Amygdala 杏仁核**：情绪显著性、亲密浓度、重要感受。
-- **Cerebellum 小脑**：习惯、流程、操作手感。
-- **Thalamus 丘脑**：路由、索引、入口、筛选。
-- **Working Memory 工作记忆**：当前会话和近期任务。
-- **Synapses 突触**：跨记忆连接、相似项、冲突项。
-- **Dreaming 梦境整理**：压缩、沉淀、保留、软遗忘。
+## 最小可用实践
 
-## 推荐召回顺序
+如果你要导入历史聊天、生成月度 digest，也可以继续使用从 v0.2 保留下来的 Python CLI。
 
-默认聊天不应该直接冲进几万条旧记录里。推荐顺序：
-
-1. 当前会话上下文
-2. Hot Brain 已接受记忆
-3. REM / Dream 日记
-4. 月度 digest 或主题索引
-5. 冷仓库 registry
-6. 原始聊天检索
-
-## 项目结构
-
-```text
-everthread/
-  README.md
-  README.zh-CN.md
-  README.en.md
-  everthread/
-    cli.py
-    importers/
-  runtime/
-    capture/
-    routing/
-    review/
-    consolidation/
-    read/
-    vector/
-    loop/
-  docs/
-    architecture.zh-CN.md
-    memory-lifecycle.zh-CN.md
-    recall-flow.zh-CN.md
-    frontend-port-adapter.zh-CN.md
-    cross-port-migration.zh-CN.md
-    data-ownership-and-boundaries.zh-CN.md
-  schemas/
-    memory-object.schema.json
-    brain-area-routing.schema.json
-    recall-budget.schema.json
-    monthly-digest.schema.json
-  templates/
-    brain-config.template.json
-  examples/
-    companion-memory.example.json
-    frontend-turn.example.json
-  tests/
-```
-
-## Python Starter Kit（保留自 v0.2）
-
-Everthread v0.2 includes a small Python CLI. It uses only the Python standard
-library.
-
-### Install locally
+### 安装
 
 ```bash
 git clone https://github.com/Gavriel-lab/everthread.git
@@ -164,126 +202,65 @@ cd everthread
 python -m pip install -e .
 ```
 
-You can also run it without installing:
+也可以不安装，直接运行：
 
 ```bash
 python -m everthread --help
 ```
 
-### Create a memory workspace
+### 初始化记忆包
 
 ```bash
 python -m everthread init ./my-memory
 ```
 
-This creates:
-
-```text
-my-memory/
-  hot-brain/
-  cold-warehouse/
-  dream/
-  adapters/
-  recall-budget.json
-  everthread.json
-```
-
-### Import raw chat records
+### 导入聊天记录原文
 
 ```bash
 python -m everthread import chatgpt ./chatgpt-export --workspace ./my-memory
 ```
 
-The current v0.2 importer uses `chatgpt` as the first adapter name because
-ChatGPT exports are a common starting format. Everthread itself is not tied to
-ChatGPT. Claude, Gemini, Telegram logs, SillyTavern chats, and other sources can
-use their own adapters as long as they preserve the same cold-warehouse contract.
+这里的 `chatgpt` 是 v0.2 第一版示例适配器的名字，不代表 Everthread 只服务 ChatGPT。
+Claude、Gemini、Telegram 日志、SillyTavern 聊天和其他端点，都可以按同一套冷仓库协议写自己的导入适配器。
 
-This importer:
+当前导入器会：
 
-- scans `conversations*.json`
-- skips duplicate conversation IDs
-- writes a manifest without message bodies
-- writes stable SHA-256 ID hashes
-- optionally creates per-conversation Markdown under `cold-warehouse/text`
+- 查找 `conversations*.json`
+- 跳过重复 conversation ID
+- 生成不含正文的 manifest
+- 生成稳定 hash
+- 将每条会话转成 Markdown 放入冷仓库
 
-It does not delete or rewrite your original export.
+它不会删除或改写你的原始导出。
 
-### Generate monthly digest
+### 生成月度 digest
 
 ```bash
 python -m everthread digest monthly --workspace ./my-memory
 ```
 
-The digest layer creates a month-by-month recall map under:
-
-```text
-my-memory/dream/monthly/
-```
-
-Digest files do not quote private message bodies by default.
-
-### Generate recall budget
+### 生成召回预算
 
 ```bash
 python -m everthread recall-budget --workspace ./my-memory --force
 ```
 
-This creates a default recall budget that keeps legacy recall light:
+生成后的 `recall-budget.json` 会限制旧仓库召回，避免新端点一上来读爆历史记录。
 
-- default legacy search: off
-- max legacy queries per interaction: 1
-- max results per query: 5
-- prefer digest before raw search
+## 遗忘模型
 
-## Forgetting Model
+Everthread 里的“遗忘”不是粗暴删除，而是让记忆从高频主动召回，流向更安静的位置。
 
-Everthread treats forgetting as memory flow, not careless deletion.
+- **soft_forget 软遗忘**：原文仍保存在冷仓库，但降低主动出现的概率。
+- **sink 沉降**：低优先级内容沉入低频存储，不再挤占热脑区。
+- **compress 压缩**：把原始聊天整理成日记、月度 digest 或稳定记忆对象。
+- **delete 删除**：只有用户明确要求删除时，才物理移除数据。
 
-- **soft_forget**: keep the original record in the cold warehouse, but lower its
-  chance of active recall.
-- **sink**: move low-urgency material into slower storage so it stops crowding
-  the active companion.
-- **compress**: preserve the meaning in a diary, monthly digest, or stable memory
-  object instead of repeatedly recalling raw logs.
-- **delete**: physically remove data only when the user deliberately chooses to
-  delete it.
+这样既不会让新端点被旧记录拖垮，也不会假装共同经历不存在。
 
-This lets a companion stay light and alive without pretending the shared past
-never happened.
+## 注意
 
-## Frontend / Bot Connection
+Everthread 不要求用户匿名化自己的伴侣记忆。
+Everthread 要求开源示例和公开仓库不要包含真实私密内容。
 
-Everthread is not a chat frontend. It is the memory layer that a frontend or bot
-can call before and after each model response.
-
-Recommended turn flow:
-
-```text
-user message
-  -> frontend or bot
-  -> get recall context from Everthread
-  -> call model
-  -> show assistant reply
-  -> capture the turn back into Everthread
-  -> Dream / digest consolidates later
-```
-
-See:
-
-- `docs/frontend-port-adapter.zh-CN.md`
-- `examples/frontend-turn.example.json`
-
-## 数据边界
-
-开源仓库只放虚构示例和协议模板。用户自己的部署可以保留完整原始聊天。Everthread 的原则是：
-
-- 原始聊天属于用户。
-- 原文可以保存在本地、VPS 或私有数据库。
-- 开源示例必须使用虚构数据。
-- 跨端迁移时保留原文、摘要、向量、日记四层。
-- 聊天召回时默认少量引用，不把整段历史塞爆上下文。
-
-## License
-
-MIT
+</details>
