@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=70"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,7 +8,8 @@ version = "0.3.0"
 description = "Portable memory starter kit for emotionally continuous AI companions"
 readme = "README.md"
 requires-python = ">=3.10"
-license = "MIT"
+license = "LicenseRef-Everthread-Noncommercial-1.0"
+license-files = ["LICENSE", "NOTICE"]
 authors = [
   { name = "Everthread contributors" }
 ]
