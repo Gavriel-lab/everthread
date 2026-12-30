@@ -4,6 +4,18 @@ Everthread is a portable memory architecture for long-term AI companions.
 
 It is designed for people who want their AI companion to remain continuous across apps, models, bots, and frontends. The goal is not to erase raw chat history. The goal is to preserve it in a layered way so the active companion can stay warm without being overloaded.
 
+## Brain 2.0 · Alpha 6.2
+
+Try a local cross-client memory demo with Node.js 20+. From the repository root, run:
+
+```bash
+node runtime/brain.mjs demo --open
+```
+
+Windows opens the demo automatically. On other systems, open the loopback URL printed by the command. In the Chinese-language demo, save a postcard stamp in the first tab, change it in the second, then recall it in the third. The clients are simulated; persistence is real. Use fictional data only: the demo stores plaintext under `~/.everthread/playground-v2`. No dependencies or API key are required.
+
+For your own clients, [configure the local gateway (Chinese guide)](docs/brain-2.md). Serve mode supports per-profile memory, original excerpts and checked summaries, speaker and subject attribution, and reuse of user-confirmed fixes. The optional classifier considers practical relevance, explicit user priorities and a configurable AI perspective. Chat and classification can use different OpenAI-compatible providers. Enabling them sends the relevant text to those providers; this is a self-hosted alpha, not a hosted service.
+
 ## v0.3 Brain Runtime Kit
 
 v0.3 adds a runnable, zero-dependency Node.js 20+ implementation of the reusable Brain architecture and memory flow:
@@ -16,7 +28,7 @@ Capture -> Validate / Quarantine -> Thalamus routing -> Candidate queue
 
 The runtime is queue-only, workspace-scoped, idempotent, and one-shot. Guarded or high-privacy content is held for human review and is never exposed in active context. Snapshot writes are atomic, and a failed vector provider cannot replace the previous valid index.
 
-This repository does not publish a private Studio framework, UI, real memories, deployment addresses, credentials, daemons, Heartbeats, or a public API.
+The v0.3 kit does not include a private Studio framework, UI, real memories, deployment addresses, credentials, daemons, Heartbeats, or a public API.
 
 ```bash
 node runtime/cli.mjs init ./my-runtime
